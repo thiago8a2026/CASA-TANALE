@@ -224,7 +224,7 @@
         box-shadow:
           inset 0 0 0 1px rgba(245, 225, 164, 0.07),
           0 0 24px rgba(212, 175, 55, 0.05);
-        padding: 36px 24px 30px;
+        padding: 44px 20px 38px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -232,9 +232,9 @@
       }
 
       .card-frame--lock {
-        min-height: 520px;
+        min-height: 490px;
         justify-content: center;
-        padding: 46px 26px 40px;
+        padding: 46px 24px 40px;
       }
 
       .card-frame::before {
@@ -274,8 +274,6 @@
       .delay-5 { animation-delay: 0.62s; }
       .delay-6 { animation-delay: 0.74s; }
       .delay-7 { animation-delay: 0.86s; }
-      .delay-8 { animation-delay: 0.96s; }
-      .delay-9 { animation-delay: 1.08s; }
 
       /* Ícono de casa minimalista superior */
       .house-emblem {
@@ -507,20 +505,22 @@
 
       /* Nombres de anfitriones (Segunda pantalla) */
       .hosts-block {
-        margin-bottom: 24px;
+        width: 100%;
+        margin-bottom: 26px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        align-items: center;
+        gap: 10px;
       }
 
       .host-name {
         font-family: var(--font-display);
-        font-size: clamp(1.12rem, 4.6vw, 1.32rem);
+        font-size: clamp(0.79rem, 3.65vw, 1.08rem);
         font-weight: 500;
-        letter-spacing: 0.06em;
-        line-height: 1.38;
+        letter-spacing: 0.045em;
+        line-height: 1.4;
         font-variant-caps: small-caps;
-        text-wrap: balance;
+        white-space: nowrap;
         background: linear-gradient(
           180deg,
           #faedc2 0%,
@@ -536,12 +536,12 @@
 
       /* Ubicación */
       .location-block {
-        margin-bottom: 30px;
+        margin-bottom: 34px;
         font-family: var(--font-sans);
         font-size: clamp(0.86rem, 3.55vw, 0.95rem);
         font-weight: 400;
         font-style: normal;
-        line-height: 1.62;
+        line-height: 1.65;
         letter-spacing: 0.015em;
         color: var(--gold-soft);
         max-width: 310px;
@@ -718,7 +718,7 @@
         font-weight: 400;
         letter-spacing: 0.01em;
         color: var(--gold-soft);
-        margin-bottom: 28px;
+        margin-bottom: 32px;
       }
 
       .cta-hint svg {
@@ -727,50 +727,6 @@
         flex-shrink: 0;
         stroke: var(--gold-bright);
         animation: gentleTap 2.8s ease-in-out infinite 1.8s;
-      }
-
-      /* Contenedor del código QR (limpio, nítido, sin ícono de Google Maps al lado) */
-      .qr-section {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        margin-bottom: 24px;
-      }
-
-      .qr-box {
-        width: 214px;
-        height: 214px;
-        background: #ffffff;
-        border-radius: 20px;
-        padding: 12px;
-        border: 1.5px solid rgba(212, 175, 55, 0.78);
-        box-shadow:
-          0 16px 38px rgba(0, 0, 0, 0.65),
-          0 0 0 1px rgba(245, 225, 164, 0.16),
-          0 0 28px rgba(212, 175, 55, 0.12);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 18px;
-      }
-
-      .qr-box svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-        shape-rendering: crispEdges;
-      }
-
-      .qr-caption {
-        font-family: var(--font-sans);
-        font-size: clamp(0.84rem, 3.4vw, 0.92rem);
-        font-weight: 400;
-        line-height: 1.5;
-        letter-spacing: 0.015em;
-        color: var(--gold-soft);
-        max-width: 260px;
-        text-wrap: balance;
       }
 
       /* Adorno inferior dorado sutil */
@@ -878,16 +834,15 @@
       /* Ajustes para pantallas muy pequeñas */
       @media (max-width: 360px) {
         .card-frame {
-          padding: 28px 16px 24px;
+          padding: 36px 14px 32px;
         }
         .card-frame--lock {
-          min-height: 460px;
+          min-height: 450px;
           padding: 36px 18px 32px;
         }
-        .qr-box {
-          width: 192px;
-          height: 192px;
-          padding: 10px;
+        .host-name {
+          font-size: clamp(0.73rem, 3.55vw, 0.86rem);
+          letter-spacing: 0.03em;
         }
         .cta-button {
           min-height: 70px;
@@ -904,15 +859,15 @@
           padding: 28px;
         }
         .card-frame {
-          padding: 40px 30px 34px;
+          padding: 52px 28px 46px;
         }
         .card-frame--lock {
-          min-height: 560px;
-          padding: 52px 34px 44px;
+          min-height: 520px;
+          padding: 52px 32px 46px;
         }
-        .qr-box {
-          width: 220px;
-          height: 220px;
+        .host-name {
+          font-size: 1.1rem;
+          letter-spacing: 0.048em;
         }
       }
 
@@ -1112,7 +1067,7 @@
 
           <!-- Nombres -->
           <section class="hosts-block stagger delay-3" aria-label="Anfitriones">
-            <p class="host-name">Alejandro Zarabanda<br />Puentes</p>
+            <p class="host-name">Alejandro Zarabanda Puentes</p>
             <p class="host-name">Sandra Díaz Infante</p>
           </section>
 
@@ -1160,15 +1115,9 @@
             </svg>
           </p>
 
-          <!-- Código QR limpio en recuadro blanco (sin ícono de Google Maps al lado) -->
-          <section class="qr-section stagger delay-7" aria-label="Código QR de ubicación">
-            <div class="qr-box" id="qrContainer" aria-label="Código QR escaneable hacia Google Maps"></div>
-            <p class="qr-caption stagger delay-8">O también puedes escanear el<br />código QR</p>
-          </section>
-
           <!-- Adorno inferior dorado sutil -->
           <svg
-            class="bottom-ornament stagger delay-9"
+            class="bottom-ornament stagger delay-7"
             viewBox="0 0 220 20"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -1208,463 +1157,6 @@
       const SESSION_KEY = "casa_tanale_access_granted";
 
       // =======================================================================
-      // GENERADOR QR SVG AUTÓNOMO (ISO/IEC 18004 · Byte UTF-8 · Nivel M)
-      // Renderiza un SVG vectorial nítido y escaneable sin depender de CDNs.
-      // =======================================================================
-      (function (global) {
-        const EXP = new Uint8Array(512);
-        const LOG = new Uint8Array(256);
-        let x = 1;
-        for (let i = 0; i < 255; i++) {
-          EXP[i] = x;
-          LOG[x] = i;
-          x <<= 1;
-          if (x & 0x100) x ^= 0x11d;
-        }
-        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-        function gfMul(a, b) {
-          return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
-        }
-
-        function rsGeneratorPoly(degree) {
-          let poly = [1];
-          for (let i = 0; i < degree; i++) {
-            const next = new Array(poly.length + 1).fill(0);
-            const root = EXP[i];
-            for (let j = 0; j < poly.length; j++) {
-              next[j] ^= poly[j];
-              next[j + 1] ^= gfMul(poly[j], root);
-            }
-            poly = next;
-          }
-          return poly;
-        }
-
-        function rsComputeEC(data, ecCount) {
-          const gen = rsGeneratorPoly(ecCount);
-          const buf = new Uint8Array(data.length + ecCount);
-          buf.set(data, 0);
-          for (let i = 0; i < data.length; i++) {
-            const coef = buf[i];
-            if (coef !== 0) {
-              for (let j = 0; j < gen.length; j++) {
-                buf[i + j] ^= gfMul(gen[j], coef);
-              }
-            }
-          }
-          return buf.slice(data.length);
-        }
-
-        const VERSION_SPEC_M = [
-          null,
-          [26, 10, 1, 16, 0, 0],
-          [44, 16, 1, 28, 0, 0],
-          [70, 26, 1, 44, 0, 0],
-          [100, 18, 2, 32, 0, 0],
-          [134, 24, 2, 43, 0, 0],
-          [172, 16, 4, 27, 0, 0],
-          [196, 18, 4, 31, 0, 0],
-          [242, 22, 2, 38, 2, 39],
-          [292, 22, 3, 36, 2, 37],
-          [346, 26, 4, 43, 1, 44],
-          [404, 30, 1, 50, 4, 51],
-          [466, 22, 6, 36, 2, 37],
-          [532, 22, 8, 37, 1, 38],
-          [581, 24, 4, 40, 5, 41],
-        ];
-
-        const ALIGN_COORDS = [
-          null,
-          [],
-          [6, 18],
-          [6, 22],
-          [6, 26],
-          [6, 30],
-          [6, 34],
-          [6, 22, 38],
-          [6, 24, 42],
-          [6, 26, 46],
-          [6, 28, 50],
-          [6, 30, 54],
-          [6, 32, 58],
-          [6, 34, 62],
-          [6, 26, 46, 66],
-        ];
-
-        function utf8Bytes(str) {
-          if (typeof TextEncoder !== "undefined") {
-            return new TextEncoder().encode(str);
-          }
-          const out = [];
-          for (let i = 0; i < str.length; i++) {
-            let c = str.charCodeAt(i);
-            if (c < 0x80) out.push(c);
-            else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
-            else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
-          }
-          return new Uint8Array(out);
-        }
-
-        function chooseVersion(byteLen) {
-          for (let v = 1; v < VERSION_SPEC_M.length; v++) {
-            const spec = VERSION_SPEC_M[v];
-            const dataCapBytes = spec[2] * spec[3] + spec[4] * spec[5];
-            const countBits = v <= 9 ? 8 : 16;
-            const headerBits = 4 + countBits;
-            const maxBytes = Math.floor((dataCapBytes * 8 - headerBits) / 8);
-            if (byteLen <= maxBytes) return v;
-          }
-          throw new Error("El enlace excede la capacidad máxima del código QR (versión 14).");
-        }
-
-        function buildCodewords(bytes, version) {
-          const spec = VERSION_SPEC_M[version];
-          const [_, ecLen, g1B, g1D, g2B, g2D] = spec;
-          const totalData = g1B * g1D + g2B * g2D;
-
-          const bits = [];
-          const pushBits = (val, len) => {
-            for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-          };
-
-          pushBits(0b0100, 4);
-          pushBits(bytes.length, version <= 9 ? 8 : 16);
-          for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
-
-          const maxBits = totalData * 8;
-          const term = Math.min(4, maxBits - bits.length);
-          pushBits(0, term);
-
-          while (bits.length % 8 !== 0) bits.push(0);
-
-          const data = new Uint8Array(totalData);
-          let byteIdx = 0;
-          for (let i = 0; i < bits.length; i += 8) {
-            let b = 0;
-            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-            data[byteIdx++] = b;
-          }
-          const pads = [0xec, 0x11];
-          let p = 0;
-          while (byteIdx < totalData) {
-            data[byteIdx++] = pads[p++ & 1];
-          }
-
-          const dataBlocks = [];
-          const ecBlocks = [];
-          let offset = 0;
-          for (let i = 0; i < g1B; i++) {
-            const slice = data.slice(offset, offset + g1D);
-            offset += g1D;
-            dataBlocks.push(slice);
-            ecBlocks.push(rsComputeEC(slice, ecLen));
-          }
-          for (let i = 0; i < g2B; i++) {
-            const slice = data.slice(offset, offset + g2D);
-            offset += g2D;
-            dataBlocks.push(slice);
-            ecBlocks.push(rsComputeEC(slice, ecLen));
-          }
-
-          const out = [];
-          const maxDataLen = Math.max(g1D, g2D);
-          for (let i = 0; i < maxDataLen; i++) {
-            for (let b = 0; b < dataBlocks.length; b++) {
-              if (i < dataBlocks[b].length) out.push(dataBlocks[b][i]);
-            }
-          }
-          for (let i = 0; i < ecLen; i++) {
-            for (let b = 0; b < ecBlocks.length; b++) {
-              out.push(ecBlocks[b][i]);
-            }
-          }
-          return out;
-        }
-
-        function computeFormatBits(mask) {
-          const data = (0b00 << 3) | mask;
-          let rem = data << 10;
-          const gen = 0x537;
-          for (let i = 14; i >= 10; i--) {
-            if ((rem >> i) & 1) rem ^= gen << (i - 10);
-          }
-          return ((data << 10) | rem) ^ 0x5412;
-        }
-
-        function computeVersionBits(version) {
-          let rem = version << 12;
-          const gen = 0x1f25;
-          for (let i = 17; i >= 12; i--) {
-            if ((rem >> i) & 1) rem ^= gen << (i - 12);
-          }
-          return (version << 12) | rem;
-        }
-
-        function maskBit(mask, r, c) {
-          switch (mask) {
-            case 0: return (r + c) % 2 === 0;
-            case 1: return r % 2 === 0;
-            case 2: return c % 3 === 0;
-            case 3: return (r + c) % 3 === 0;
-            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
-            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
-            case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
-          }
-          return false;
-        }
-
-        function makeBaseMatrix(version) {
-          const size = version * 4 + 17;
-          const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
-          const reserved = Array.from({ length: size }, () => new Uint8Array(size));
-
-          const setFunc = (r, c, val) => {
-            if (r >= 0 && r < size && c >= 0 && c < size) {
-              mat[r][c] = val ? 1 : 0;
-              reserved[r][c] = 1;
-            }
-          };
-
-          const placeFinder = (tr, tc) => {
-            for (let dr = -1; dr <= 7; dr++) {
-              for (let dc = -1; dc <= 7; dc++) {
-                const r = tr + dr;
-                const c = tc + dc;
-                if (r < 0 || r >= size || c < 0 || c >= size) continue;
-                const isSep = dr === -1 || dr === 7 || dc === -1 || dc === 7;
-                if (isSep) {
-                  setFunc(r, c, 0);
-                } else {
-                  const outer = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-                  const inner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-                  setFunc(r, c, outer || inner ? 1 : 0);
-                }
-              }
-            }
-          };
-          placeFinder(0, 0);
-          placeFinder(0, size - 7);
-          placeFinder(size - 7, 0);
-
-          const coords = ALIGN_COORDS[version];
-          for (let i = 0; i < coords.length; i++) {
-            for (let j = 0; j < coords.length; j++) {
-              const r = coords[i];
-              const c = coords[j];
-              if (reserved[r][c]) continue;
-              for (let dr = -2; dr <= 2; dr++) {
-                for (let dc = -2; dc <= 2; dc++) {
-                  const on =
-                    Math.abs(dr) === 2 ||
-                    Math.abs(dc) === 2 ||
-                    (dr === 0 && dc === 0);
-                  setFunc(r + dr, c + dc, on ? 1 : 0);
-                }
-              }
-            }
-          }
-
-          for (let i = 8; i < size - 8; i++) {
-            if (!reserved[6][i]) setFunc(6, i, i % 2 === 0 ? 1 : 0);
-            if (!reserved[i][6]) setFunc(i, 6, i % 2 === 0 ? 1 : 0);
-          }
-
-          setFunc(size - 8, 8, 1);
-
-          for (let i = 0; i < 9; i++) {
-            if (i !== 6) {
-              reserved[8][i] = 1;
-              reserved[i][8] = 1;
-            }
-          }
-          for (let i = 0; i < 8; i++) {
-            reserved[8][size - 1 - i] = 1;
-            reserved[size - 1 - i][8] = 1;
-          }
-
-          if (version >= 7) {
-            const vBits = computeVersionBits(version);
-            for (let i = 0; i < 18; i++) {
-              const bit = (vBits >> i) & 1;
-              const r = Math.floor(i / 3);
-              const c = size - 11 + (i % 3);
-              setFunc(r, c, bit);
-              setFunc(c, r, bit);
-            }
-          }
-
-          return { size, mat, reserved };
-        }
-
-        function applyFormatBits(mat, size, mask) {
-          const fmt = computeFormatBits(mask);
-          const getBit = (i) => (fmt >> i) & 1;
-
-          for (let i = 0; i <= 5; i++) mat[8][i] = getBit(14 - i);
-          mat[8][7] = getBit(8);
-          mat[8][8] = getBit(7);
-          mat[7][8] = getBit(6);
-          for (let i = 9; i <= 14; i++) mat[14 - i][8] = getBit(14 - i);
-
-          for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = getBit(14 - i);
-          for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = getBit(7 - i);
-        }
-
-        function scorePenalty(mat, size) {
-          let score = 0;
-          for (let r = 0; r < size; r++) {
-            let run = 1;
-            for (let c = 1; c < size; c++) {
-              if (mat[r][c] === mat[r][c - 1]) run++;
-              else {
-                if (run >= 5) score += 3 + (run - 5);
-                run = 1;
-              }
-            }
-            if (run >= 5) score += 3 + (run - 5);
-          }
-          for (let c = 0; c < size; c++) {
-            let run = 1;
-            for (let r = 1; r < size; r++) {
-              if (mat[r][c] === mat[r - 1][c]) run++;
-              else {
-                if (run >= 5) score += 3 + (run - 5);
-                run = 1;
-              }
-            }
-            if (run >= 5) score += 3 + (run - 5);
-          }
-          for (let r = 0; r < size - 1; r++) {
-            for (let c = 0; c < size - 1; c++) {
-              const v = mat[r][c];
-              if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) {
-                score += 3;
-              }
-            }
-          }
-          const checkFinderRun = (arr) => {
-            let p = 0;
-            for (let i = 0; i <= arr.length - 11; i++) {
-              if (
-                arr[i] === 1 && arr[i + 1] === 0 && arr[i + 2] === 1 &&
-                arr[i + 3] === 1 && arr[i + 4] === 1 && arr[i + 5] === 0 &&
-                arr[i + 6] === 1 && arr[i + 7] === 0 && arr[i + 8] === 0 &&
-                arr[i + 9] === 0 && arr[i + 10] === 0
-              ) p += 40;
-              if (
-                arr[i] === 0 && arr[i + 1] === 0 && arr[i + 2] === 0 &&
-                arr[i + 3] === 0 && arr[i + 4] === 1 && arr[i + 5] === 0 &&
-                arr[i + 6] === 1 && arr[i + 7] === 1 && arr[i + 8] === 1 &&
-                arr[i + 9] === 0 && arr[i + 10] === 1
-              ) p += 40;
-            }
-            return p;
-          };
-          for (let r = 0; r < size; r++) score += checkFinderRun(mat[r]);
-          const colBuf = new Int8Array(size);
-          for (let c = 0; c < size; c++) {
-            for (let r = 0; r < size; r++) colBuf[r] = mat[r][c];
-            score += checkFinderRun(colBuf);
-          }
-          let dark = 0;
-          for (let r = 0; r < size; r++) {
-            for (let c = 0; c < size; c++) if (mat[r][c] === 1) dark++;
-          }
-          const pct = (dark * 100) / (size * size);
-          score += Math.floor(Math.abs(pct - 50) / 5) * 10;
-          return score;
-        }
-
-        function encodeQRMatrix(text) {
-          const bytes = utf8Bytes(text);
-          const version = chooseVersion(bytes.length);
-          const codewords = buildCodewords(bytes, version);
-          const { size, mat: base, reserved } = makeBaseMatrix(version);
-
-          const dataBits = [];
-          for (let i = 0; i < codewords.length; i++) {
-            for (let b = 7; b >= 0; b--) dataBits.push((codewords[i] >> b) & 1);
-          }
-
-          let bitIdx = 0;
-          let upward = true;
-          for (let right = size - 1; right > 0; right -= 2) {
-            if (right === 6) right = 5;
-            for (let step = 0; step < size; step++) {
-              const r = upward ? size - 1 - step : step;
-              for (let j = 0; j < 2; j++) {
-                const c = right - j;
-                if (!reserved[r][c]) {
-                  base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
-                }
-              }
-            }
-            upward = !upward;
-          }
-
-          let bestMask = 0;
-          let bestScore = Infinity;
-          let bestMat = null;
-
-          for (let m = 0; m < 8; m++) {
-            const candidate = base.map((row) => Int8Array.from(row));
-            for (let r = 0; r < size; r++) {
-              for (let c = 0; c < size; c++) {
-                if (!reserved[r][c] && maskBit(m, r, c)) {
-                  candidate[r][c] ^= 1;
-                }
-              }
-            }
-            applyFormatBits(candidate, size, m);
-            const s = scorePenalty(candidate, size);
-            if (s < bestScore) {
-              bestScore = s;
-              bestMask = m;
-              bestMat = candidate;
-            }
-          }
-
-          return { size, matrix: bestMat, version, mask: bestMask };
-        }
-
-        function createQRSvg(text, options) {
-          const opts = options || {};
-          const quiet = typeof opts.margin === "number" ? opts.margin : 2;
-          const color = opts.color || "#0a0a0a";
-          const bg = opts.background || "#ffffff";
-          const { size, matrix } = encodeQRMatrix(text);
-          const total = size + quiet * 2;
-
-          let pathD = "";
-          for (let r = 0; r < size; r++) {
-            let c = 0;
-            while (c < size) {
-              if (matrix[r][c] === 1) {
-                const start = c;
-                while (c < size && matrix[r][c] === 1) c++;
-                const len = c - start;
-                pathD += `M${start + quiet},${r + quiet}h${len}v1h-${len}z`;
-              } else {
-                c++;
-              }
-            }
-          }
-
-          return (
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" ` +
-            `role="img" aria-label="Código QR de Casa Tanalé" shape-rendering="crispEdges">` +
-            `<rect width="${total}" height="${total}" fill="${bg}"/>` +
-            `<path d="${pathD}" fill="${color}"/>` +
-            `</svg>`
-          );
-        }
-
-        global.CasaTanaleQR = { encodeQRMatrix, createQRSvg };
-      })(window);
-
-      // =======================================================================
       // CONTROL DE PANTALLA DE ACCESO Y TRANSICIÓN A LA TARJETA PRINCIPAL
       // =======================================================================
       const lockScreen = document.getElementById("lockScreen");
@@ -1678,7 +1170,6 @@
       const eyeClosedIcon = document.getElementById("eyeClosedIcon");
 
       const mapsButton = document.getElementById("mapsButton");
-      const qrContainer = document.getElementById("qrContainer");
 
       function readSessionAccess() {
         try {
@@ -1763,18 +1254,13 @@
       });
 
       // =======================================================================
-      // ENLACE DEL BOTÓN Y DEL CÓDIGO QR A MAPS_URL
+      // ENLACE DEL BOTÓN A MAPS_URL
       // =======================================================================
       function applyDestination(url) {
         const cleanUrl = String(url || "").trim();
         mapsButton.setAttribute("href", cleanUrl);
         mapsButton.setAttribute("target", "_blank");
         mapsButton.setAttribute("rel", "noopener noreferrer");
-        qrContainer.innerHTML = window.CasaTanaleQR.createQRSvg(cleanUrl, {
-          margin: 1,
-          color: "#0a0a0a",
-          background: "#ffffff",
-        });
       }
 
       applyDestination(MAPS_URL);
