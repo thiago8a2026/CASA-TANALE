@@ -8,7 +8,7 @@
       name="description"
       content="Casa Tanalé · Alejandro Zarabanda Puentes y Sandra Díaz Infante · Vereda Nazareth Campestre, Ruitoque Alto, Floridablanca, Santander, Colombia."
     />
-    <meta name="theme-color" content="#082014" />
+    <meta name="theme-color" content="#0A0A0A" />
 
     <!-- Open Graph para vista previa limpia en WhatsApp y redes sociales -->
     <meta property="og:title" content="Casa Tanalé - Tarjeta Digital" />
@@ -36,40 +36,43 @@
 
     <style>
       /* ======================================================================
-         VARIABLES DE COLOR Y TIPOGRAFÍA — VERDE BOSQUE & ORO METÁLICO
-         (Todo el texto exclusivamente en tonos dorados metálicos)
+         VARIABLES DE COLOR Y TIPOGRAFÍA — NEGRO PROFUNDO & ORO METÁLICO
+         (Todo el texto, bordes, íconos y adornos exclusivamente en oro)
          ====================================================================== */
       :root {
-        --bg-deep: #041109;
-        --bg-forest-outer: #071c11;
-        --bg-forest-mid: #0e2e1d;
-        --bg-forest-glow: #18472e;
+        --bg-obsidian: #050505;
+        --bg-black: #0a0a0a;
+        --bg-charcoal: #141414;
+        --bg-glow: #1b170e;
 
-        --gold-bright: #faefba;
-        --gold-light: #edd37e;
-        --gold-main: #d8b557;
-        --gold-mid: #c59c3f;
-        --gold-deep: #9c7926;
-        --gold-soft: #d5bc78;
-        --gold-muted: #bea25a;
+        --gold-bright: #f5e1a4;
+        --gold-main: #d4af37;
+        --gold-deep: #b8860b;
+        --gold-amber: #e2b857;
+        --gold-soft: #dec37a;
+        --gold-subtle: #c8a246;
+        --gold-placeholder: rgba(212, 175, 55, 0.48);
 
         --gold-gradient-text: linear-gradient(
           180deg,
-          #fbf1c1 0%,
-          #e8cb76 38%,
-          #c49c3d 76%,
-          #ebd283 100%
+          #faedc2 0%,
+          #f5e1a4 24%,
+          #d4af37 64%,
+          #b8860b 88%,
+          #e3c264 100%
         );
 
         --gold-gradient-btn: linear-gradient(
           180deg,
-          #fcf1b9 0%,
-          #edd179 28%,
-          #cf9f3b 78%,
-          #e9cb71 100%
+          #faeec6 0%,
+          #f0d88e 26%,
+          #d4af37 68%,
+          #b8860b 100%
         );
 
-        --ink-on-gold: #0b2216;
+        --ink-on-gold: #0b0904;
+        --ink-sub-on-gold: #181308;
+
         --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
         --font-sans: 'Plus Jakarta Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -87,7 +90,7 @@
 
       html {
         height: 100%;
-        background-color: var(--bg-deep);
+        background-color: var(--bg-black);
         -webkit-text-size-adjust: 100%;
       }
 
@@ -95,9 +98,9 @@
         min-height: 100dvh;
         min-height: 100vh;
         font-family: var(--font-sans);
-        color: var(--gold-light);
+        color: var(--gold-bright);
         background:
-          radial-gradient(ellipse 90% 70% at 50% 25%, #123824 0%, #071b10 52%, #030e07 100%);
+          radial-gradient(ellipse 88% 66% at 50% 24%, #18150f 0%, #0e0e0e 45%, #070707 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -119,26 +122,63 @@
         z-index: 0;
       }
 
-      /* Contenedor principal de la tarjeta (móvil primero) */
-      .card-shell {
+      /* Escenario que contiene ambas pantallas (transición fade out / fade in) */
+      .stage {
         position: relative;
         z-index: 1;
         width: 100%;
-        max-width: 430px;
+        max-width: 446px;
+        display: grid;
+        align-items: center;
+      }
+
+      /* Ambas tarjetas comparten la misma estética negro profundo + doble marco dorado */
+      .card-shell {
+        grid-area: 1 / 1;
+        position: relative;
+        width: 100%;
         border-radius: 28px;
         padding: 9px;
         background:
-          radial-gradient(ellipse 95% 58% at 50% 18%, var(--bg-forest-glow) 0%, var(--bg-forest-mid) 46%, var(--bg-forest-outer) 100%);
+          radial-gradient(ellipse 92% 54% at 50% 16%, #1c1911 0%, var(--bg-charcoal) 44%, var(--bg-black) 100%);
         box-shadow:
-          0 28px 70px rgba(0, 0, 0, 0.72),
-          0 0 0 1px rgba(216, 181, 87, 0.2),
-          inset 0 0 90px rgba(5, 22, 13, 0.65);
+          0 32px 80px rgba(0, 0, 0, 0.88),
+          0 0 0 1px rgba(212, 175, 55, 0.16),
+          inset 0 0 90px rgba(0, 0, 0, 0.72);
         isolation: isolate;
         overflow: hidden;
-        animation: cardReveal 0.85s var(--ease-out-expo) both;
+        transition:
+          opacity 0.55s var(--ease-out-expo),
+          transform 0.55s var(--ease-out-expo),
+          visibility 0.55s ease;
       }
 
-      /* Brillo ambiental sutil superior dentro de la tarjeta */
+      .card-shell.is-hidden {
+        opacity: 0;
+        transform: scale(0.965) translateY(12px);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .card-shell.is-leaving {
+        opacity: 0;
+        transform: scale(0.97) translateY(-10px);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .card-shell.is-gone {
+        display: none;
+      }
+
+      .card-shell.is-active {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      /* Marco exterior metálico dorado fino */
       .card-shell::before {
         content: '';
         position: absolute;
@@ -147,11 +187,11 @@
         padding: 1.5px;
         background: linear-gradient(
           155deg,
-          rgba(250, 239, 186, 0.82) 0%,
-          rgba(197, 156, 63, 0.45) 28%,
-          rgba(229, 200, 114, 0.72) 55%,
-          rgba(156, 121, 38, 0.38) 80%,
-          rgba(244, 225, 156, 0.78) 100%
+          rgba(245, 225, 164, 0.9) 0%,
+          rgba(184, 134, 11, 0.42) 28%,
+          rgba(212, 175, 55, 0.82) 54%,
+          rgba(184, 134, 11, 0.36) 78%,
+          rgba(245, 225, 164, 0.86) 100%
         );
         -webkit-mask:
           linear-gradient(#000 0 0) content-box,
@@ -162,36 +202,41 @@
         z-index: 3;
       }
 
-      /* Textura suave tipo terciopelo botánico */
+      /* Reflejo suave dorado ambiental dentro del fondo negro */
       .card-shell::after {
         content: '';
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 18% 12%, rgba(237, 211, 126, 0.06) 0%, transparent 42%),
-          radial-gradient(circle at 82% 84%, rgba(216, 181, 87, 0.05) 0%, transparent 44%),
-          radial-gradient(ellipse 65% 42% at 50% 58%, rgba(23, 72, 46, 0.32) 0%, transparent 72%);
+          radial-gradient(circle at 18% 12%, rgba(245, 225, 164, 0.065) 0%, transparent 44%),
+          radial-gradient(circle at 82% 86%, rgba(212, 175, 55, 0.055) 0%, transparent 46%),
+          radial-gradient(ellipse 68% 40% at 50% 56%, rgba(184, 134, 11, 0.05) 0%, transparent 74%);
         pointer-events: none;
         z-index: 0;
       }
 
-      /* Marco interior dorado fino (doble marco metálico) */
+      /* Marco interior dorado fino (doble marco) */
       .card-frame {
         position: relative;
         z-index: 2;
         border-radius: 19px;
-        border: 1px solid rgba(216, 181, 87, 0.56);
+        border: 1px solid rgba(212, 175, 55, 0.56);
         box-shadow:
-          inset 0 0 0 1px rgba(250, 239, 186, 0.08),
-          0 0 22px rgba(216, 181, 87, 0.06);
-        padding: 34px 24px 30px;
+          inset 0 0 0 1px rgba(245, 225, 164, 0.07),
+          0 0 24px rgba(212, 175, 55, 0.05);
+        padding: 36px 24px 30px;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
       }
 
-      /* Brillo metálico sutil en las esquinas del marco interior */
+      .card-frame--lock {
+        min-height: 520px;
+        justify-content: center;
+        padding: 46px 26px 40px;
+      }
+
       .card-frame::before {
         content: '';
         position: absolute;
@@ -200,9 +245,9 @@
         padding: 1px;
         background: linear-gradient(
           180deg,
-          rgba(250, 239, 186, 0.55) 0%,
-          rgba(197, 156, 63, 0.28) 50%,
-          rgba(237, 211, 126, 0.5) 100%
+          rgba(245, 225, 164, 0.62) 0%,
+          rgba(184, 134, 11, 0.28) 50%,
+          rgba(212, 175, 55, 0.55) 100%
         );
         -webkit-mask:
           linear-gradient(#000 0 0) content-box,
@@ -212,40 +257,46 @@
         pointer-events: none;
       }
 
-      /* Animación escalonada de entrada */
+      /* Animación escalonada solo cuando la pantalla está activa */
       .stagger {
         opacity: 0;
         transform: translateY(16px);
+      }
+
+      .card-shell.is-active .stagger {
         animation: riseIn 0.85s var(--ease-out-expo) forwards;
       }
 
-      .delay-1 { animation-delay: 0.12s; }
-      .delay-2 { animation-delay: 0.26s; }
-      .delay-3 { animation-delay: 0.42s; }
-      .delay-4 { animation-delay: 0.56s; }
-      .delay-5 { animation-delay: 0.72s; }
-      .delay-6 { animation-delay: 0.86s; }
-      .delay-7 { animation-delay: 0.98s; }
-      .delay-8 { animation-delay: 1.12s; }
-      .delay-9 { animation-delay: 1.24s; }
+      .delay-1 { animation-delay: 0.1s; }
+      .delay-2 { animation-delay: 0.22s; }
+      .delay-3 { animation-delay: 0.36s; }
+      .delay-4 { animation-delay: 0.48s; }
+      .delay-5 { animation-delay: 0.62s; }
+      .delay-6 { animation-delay: 0.74s; }
+      .delay-7 { animation-delay: 0.86s; }
+      .delay-8 { animation-delay: 0.96s; }
+      .delay-9 { animation-delay: 1.08s; }
 
       /* Ícono de casa minimalista superior */
       .house-emblem {
         width: 58px;
         height: 46px;
         margin-bottom: 18px;
-        filter: drop-shadow(0 2px 10px rgba(237, 211, 126, 0.22));
+        filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.28));
       }
 
       .house-emblem path {
         stroke-dasharray: 240;
         stroke-dashoffset: 240;
-        animation: drawHouse 1.35s var(--ease-out-expo) 0.18s forwards;
       }
 
-      /* Encabezado de marca: CASA TANALÉ */
+      .card-shell.is-active .house-emblem path {
+        animation: drawHouse 1.3s var(--ease-out-expo) 0.16s forwards;
+      }
+
+      /* Marca: CASA TANALÉ */
       .brand-block {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
 
       .brand-kicker {
@@ -276,10 +327,10 @@
         background-clip: text;
         color: transparent;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 2px 14px rgba(216, 181, 87, 0.18));
+        filter: drop-shadow(0 2px 14px rgba(212, 175, 55, 0.22));
       }
 
-      /* Línea divisoria fina dorada */
+      /* Separador fino metálico dorado */
       .gold-divider {
         width: 100%;
         max-width: 280px;
@@ -288,18 +339,173 @@
         background: linear-gradient(
           90deg,
           transparent 0%,
-          rgba(197, 156, 63, 0.55) 18%,
-          rgba(250, 239, 186, 0.95) 50%,
-          rgba(197, 156, 63, 0.55) 82%,
+          rgba(184, 134, 11, 0.55) 18%,
+          rgba(245, 225, 164, 0.95) 50%,
+          rgba(184, 134, 11, 0.55) 82%,
           transparent 100%
         );
         transform-origin: center;
         opacity: 0;
         transform: scaleX(0.35);
-        animation: expandLine 0.95s var(--ease-out-expo) 0.36s forwards;
       }
 
-      /* Nombres de anfitriones */
+      .card-shell.is-active .gold-divider {
+        animation: expandLine 0.9s var(--ease-out-expo) 0.32s forwards;
+      }
+
+      /* Subtítulo de la pantalla de bloqueo */
+      .lock-subtitle {
+        font-family: var(--font-sans);
+        font-size: clamp(0.88rem, 3.6vw, 0.96rem);
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        line-height: 1.5;
+        color: var(--gold-soft);
+        margin-bottom: 30px;
+        text-wrap: balance;
+      }
+
+      /* Formulario de acceso */
+      .lock-form {
+        width: 100%;
+        max-width: 312px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .input-group {
+        position: relative;
+        width: 100%;
+        margin-bottom: 18px;
+      }
+
+      .input-group.is-shaking {
+        animation: shakeError 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      .input-icon-left {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 19px;
+        height: 19px;
+        color: var(--gold-main);
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .input-icon-left svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+      }
+
+      .password-input {
+        width: 100%;
+        min-height: 56px;
+        padding: 14px 52px 14px 46px;
+        border-radius: 999px;
+        border: 1.25px solid rgba(212, 175, 55, 0.62);
+        background: rgba(10, 10, 10, 0.72);
+        color: var(--gold-bright);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+        text-align: center;
+        box-shadow:
+          inset 0 2px 10px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(245, 225, 164, 0.05);
+        outline: none;
+        transition:
+          border-color 0.2s var(--ease-out-expo),
+          box-shadow 0.2s var(--ease-out-expo),
+          background-color 0.2s var(--ease-out-expo);
+      }
+
+      .password-input::placeholder {
+        color: var(--gold-placeholder);
+        letter-spacing: 0.03em;
+        font-size: 0.92rem;
+      }
+
+      .password-input:focus {
+        border-color: var(--gold-bright);
+        background: rgba(18, 16, 11, 0.85);
+        box-shadow:
+          inset 0 2px 10px rgba(0, 0, 0, 0.55),
+          0 0 0 3px rgba(212, 175, 55, 0.2),
+          0 0 18px rgba(212, 175, 55, 0.16);
+      }
+
+      .password-input.has-error {
+        border-color: #e8a838;
+        box-shadow:
+          inset 0 2px 10px rgba(0, 0, 0, 0.55),
+          0 0 0 3px rgba(232, 168, 56, 0.18);
+      }
+
+      .toggle-password {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: transparent;
+        color: var(--gold-main);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.18s ease, transform 0.18s ease;
+      }
+
+      .toggle-password:hover {
+        color: var(--gold-bright);
+      }
+
+      .toggle-password:active {
+        transform: translateY(-50%) scale(0.92);
+      }
+
+      .toggle-password:focus-visible {
+        outline: 2px solid var(--gold-bright);
+        outline-offset: -4px;
+      }
+
+      .toggle-password svg {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+      }
+
+      /* Mensaje de error dorado/ámbar */
+      .lock-error {
+        min-height: 22px;
+        margin-top: -4px;
+        margin-bottom: 16px;
+        font-size: 0.84rem;
+        font-weight: 500;
+        letter-spacing: 0.015em;
+        color: #f0bc52;
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .lock-error.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Nombres de anfitriones (Segunda pantalla) */
       .hosts-block {
         margin-bottom: 24px;
         display: flex;
@@ -317,9 +523,10 @@
         text-wrap: balance;
         background: linear-gradient(
           180deg,
-          #f8ecba 0%,
-          #e3c46c 55%,
-          #caa344 100%
+          #faedc2 0%,
+          #f5e1a4 28%,
+          #d4af37 76%,
+          #c49622 100%
         );
         -webkit-background-clip: text;
         background-clip: text;
@@ -333,6 +540,7 @@
         font-family: var(--font-sans);
         font-size: clamp(0.86rem, 3.55vw, 0.95rem);
         font-weight: 400;
+        font-style: normal;
         line-height: 1.62;
         letter-spacing: 0.015em;
         color: var(--gold-soft);
@@ -345,15 +553,15 @@
       }
 
       .location-line--primary {
-        color: #dfc67d;
+        color: #f0d88e;
         margin-bottom: 2px;
       }
 
       .location-line--region {
-        color: #d1b56b;
+        color: #d4af37;
       }
 
-      /* Botón dorado principal con halo, pulso y brillo metálico */
+      /* Botones dorados prominentes con halo, pulso y brillo metálico */
       .cta-wrap {
         position: relative;
         width: 100%;
@@ -361,7 +569,10 @@
         margin-bottom: 16px;
       }
 
-      /* Halo dorado respirando suavemente (compositor-only opacity) */
+      .cta-wrap--lock {
+        margin-bottom: 32px;
+      }
+
       .cta-wrap::before {
         content: '';
         position: absolute;
@@ -369,11 +580,11 @@
         border-radius: 999px;
         background: radial-gradient(
           ellipse at center,
-          rgba(237, 211, 126, 0.42) 0%,
-          rgba(216, 181, 87, 0.16) 52%,
+          rgba(212, 175, 55, 0.44) 0%,
+          rgba(184, 134, 11, 0.16) 52%,
           transparent 78%
         );
-        filter: blur(12px);
+        filter: blur(13px);
         z-index: 0;
         pointer-events: none;
         animation: haloPulse 3.6s ease-in-out infinite;
@@ -395,17 +606,28 @@
         background: var(--gold-gradient-btn);
         color: var(--ink-on-gold);
         box-shadow:
-          0 10px 28px rgba(0, 0, 0, 0.42),
-          0 0 22px rgba(237, 211, 126, 0.28),
-          inset 0 1.5px 0 rgba(255, 252, 232, 0.72),
-          inset 0 -2px 4px rgba(130, 98, 26, 0.34);
-        border: 1px solid rgba(255, 246, 200, 0.65);
+          0 12px 30px rgba(0, 0, 0, 0.62),
+          0 0 24px rgba(212, 175, 55, 0.28),
+          inset 0 1.5px 0 rgba(255, 248, 222, 0.8),
+          inset 0 -2px 5px rgba(120, 86, 8, 0.4);
+        border: 1px solid rgba(245, 225, 164, 0.72);
         overflow: hidden;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
         transition:
           transform 0.2s var(--ease-out-expo),
           filter 0.2s var(--ease-out-expo);
+      }
+
+      .cta-button--enter {
+        min-height: 58px;
+        padding: 14px 28px;
+        font-family: var(--font-sans);
+        font-size: clamp(1rem, 4.2vw, 1.08rem);
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        padding-left: calc(28px + 0.2em);
+        white-space: nowrap;
       }
 
       /* Destello metálico diagonal periódico */
@@ -419,19 +641,19 @@
         background: linear-gradient(
           105deg,
           transparent 0%,
-          rgba(255, 252, 230, 0.08) 30%,
-          rgba(255, 252, 230, 0.52) 50%,
-          rgba(255, 252, 230, 0.08) 70%,
+          rgba(255, 250, 224, 0.08) 30%,
+          rgba(255, 250, 224, 0.56) 50%,
+          rgba(255, 250, 224, 0.08) 70%,
           transparent 100%
         );
         transform: skewX(-20deg) translateX(0);
         pointer-events: none;
-        animation: shimmerSweep 4.4s ease-in-out infinite 1.4s;
+        animation: shimmerSweep 4.4s ease-in-out infinite 1.2s;
       }
 
       .cta-button:hover {
         transform: translateY(-2px);
-        filter: brightness(1.04);
+        filter: brightness(1.05);
       }
 
       .cta-button:active {
@@ -474,7 +696,7 @@
         font-weight: 500;
         letter-spacing: 0.015em;
         line-height: 1.25;
-        color: #13311f;
+        color: var(--ink-sub-on-gold);
         white-space: nowrap;
       }
 
@@ -482,7 +704,7 @@
         width: 13px;
         height: 13px;
         flex-shrink: 0;
-        fill: #13311f;
+        fill: var(--ink-sub-on-gold);
       }
 
       /* Texto de apoyo debajo del botón */
@@ -503,7 +725,7 @@
         width: 18px;
         height: 18px;
         flex-shrink: 0;
-        stroke: var(--gold-light);
+        stroke: var(--gold-bright);
         animation: gentleTap 2.8s ease-in-out infinite 1.8s;
       }
 
@@ -513,8 +735,8 @@
         margin: -14px auto 20px;
         padding: 9px 14px;
         border-radius: 12px;
-        border: 1px solid rgba(216, 181, 87, 0.45);
-        background: rgba(7, 25, 15, 0.92);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        background: rgba(12, 12, 12, 0.94);
         color: var(--gold-bright);
         font-size: 0.78rem;
         line-height: 1.45;
@@ -546,11 +768,11 @@
         background: #ffffff;
         border-radius: 20px;
         padding: 12px;
-        border: 1.5px solid rgba(216, 181, 87, 0.7);
+        border: 1.5px solid rgba(212, 175, 55, 0.78);
         box-shadow:
-          0 16px 34px rgba(0, 0, 0, 0.42),
-          0 0 0 1px rgba(250, 239, 186, 0.16),
-          0 0 28px rgba(216, 181, 87, 0.12);
+          0 16px 38px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(245, 225, 164, 0.16),
+          0 0 28px rgba(212, 175, 55, 0.12);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -580,21 +802,10 @@
         width: 186px;
         height: 18px;
         margin-top: 2px;
-        opacity: 0.9;
+        opacity: 0.92;
       }
 
       /* Keyframes */
-      @keyframes cardReveal {
-        from {
-          opacity: 0;
-          transform: scale(0.975) translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1) translateY(0);
-        }
-      }
-
       @keyframes riseIn {
         from {
           opacity: 0;
@@ -626,7 +837,7 @@
       @keyframes haloPulse {
         0%,
         100% {
-          opacity: 0.65;
+          opacity: 0.62;
           transform: scale(0.98);
         }
         50% {
@@ -668,10 +879,34 @@
         }
       }
 
+      @keyframes shakeError {
+        10%,
+        90% {
+          transform: translateX(-3px);
+        }
+        20%,
+        80% {
+          transform: translateX(6px);
+        }
+        30%,
+        50%,
+        70% {
+          transform: translateX(-7px);
+        }
+        40%,
+        60% {
+          transform: translateX(7px);
+        }
+      }
+
       /* Ajustes para pantallas muy pequeñas */
       @media (max-width: 360px) {
         .card-frame {
           padding: 28px 16px 24px;
+        }
+        .card-frame--lock {
+          min-height: 460px;
+          padding: 36px 18px 32px;
         }
         .qr-box {
           width: 192px;
@@ -682,6 +917,9 @@
           min-height: 70px;
           padding: 12px 18px;
         }
+        .cta-button--enter {
+          min-height: 54px;
+        }
       }
 
       /* Mayor holgura en tablet y escritorio */
@@ -689,11 +927,12 @@
         body {
           padding: 28px;
         }
-        .card-shell {
-          max-width: 446px;
-        }
         .card-frame {
           padding: 40px 30px 34px;
+        }
+        .card-frame--lock {
+          min-height: 560px;
+          padding: 52px 34px 44px;
         }
         .qr-box {
           width: 220px;
@@ -709,7 +948,8 @@
         .house-emblem path,
         .cta-wrap::before,
         .cta-button::after,
-        .cta-hint svg {
+        .cta-hint svg,
+        .input-group.is-shaking {
           animation: none !important;
           transition: none !important;
           opacity: 1 !important;
@@ -726,147 +966,280 @@
     <!-- Partículas / polvo dorado sutil en segundo plano -->
     <canvas id="goldDust" aria-hidden="true"></canvas>
 
-    <!-- Tarjeta Digital de Presentación: CASA TANALÉ -->
-    <main class="card-shell" aria-label="Tarjeta digital de Casa Tanalé">
-      <div class="card-frame">
-        <!-- Ícono de casa minimalista superior -->
-        <div class="stagger delay-1" aria-hidden="true">
+    <div class="stage">
+      <!-- ===================================================================
+           PRIMERA PANTALLA: BLOQUEO DE ACCESO ESTÉTICO
+           =================================================================== -->
+      <section
+        id="lockScreen"
+        class="card-shell is-active"
+        aria-label="Acceso privado a Casa Tanalé"
+      >
+        <div class="card-frame card-frame--lock">
+          <!-- Ícono de casa minimalista superior -->
+          <div class="stagger delay-1" aria-hidden="true">
+            <svg
+              class="house-emblem"
+              viewBox="0 0 64 52"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="goldStrokeLock" x1="0" y1="0" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5e1a4" />
+                  <stop offset="50%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#b8860b" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M9 22.5L32 5.5L55 22.5V43.5C55 44.3284 54.3284 45 53.5 45H40.5V31.5C40.5 30.3954 39.6046 29.5 38.5 29.5H25.5C24.3954 29.5 23.5 30.3954 23.5 31.5V45H10.5C9.67157 45 9 44.3284 9 43.5V22.5Z"
+                stroke="url(#goldStrokeLock)"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <!-- Título -->
+          <header class="brand-block stagger delay-2">
+            <span class="brand-kicker">CASA</span>
+            <h1 class="brand-title">TANALÉ</h1>
+          </header>
+
+          <!-- Separador fino -->
+          <div class="gold-divider" aria-hidden="true"></div>
+
+          <!-- Subtítulo -->
+          <p class="lock-subtitle stagger delay-3">Acceso privado · Ingresa tu contraseña</p>
+
+          <!-- Formulario de contraseña -->
+          <form id="lockForm" class="lock-form stagger delay-4" novalidate>
+            <div id="inputGroup" class="input-group">
+              <span class="input-icon-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+              </span>
+
+              <input
+                id="passwordInput"
+                class="password-input"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Contraseña"
+                aria-label="Contraseña de acceso"
+                aria-describedby="lockError"
+                required
+              />
+
+              <button
+                id="togglePassword"
+                class="toggle-password"
+                type="button"
+                aria-label="Mostrar u ocultar contraseña"
+                aria-pressed="false"
+              >
+                <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.06 12.35a1 1 0 0 1 0-.7C3.42 7.73 7.36 5 12 5s8.58 2.73 9.94 6.65a1 1 0 0 1 0 .7C20.58 16.27 16.64 19 12 19s-8.58-2.73-9.94-6.65Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="eyeClosedIcon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.64 0 8.58 2.73 9.94 6.65a1 1 0 0 1 0 .7 10.7 10.7 0 0 1-1.92 3.31" />
+                  <path d="M6.61 6.61A10.7 10.7 0 0 0 2.06 11.65a1 1 0 0 0 0 .7C3.42 16.27 7.36 19 12 19a10.4 10.4 0 0 0 5.39-1.61" />
+                  <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+              </button>
+            </div>
+
+            <p id="lockError" class="lock-error" role="alert" aria-live="polite"></p>
+
+            <div class="cta-wrap cta-wrap--lock stagger delay-5">
+              <button type="submit" class="cta-button cta-button--enter">ENTRAR</button>
+            </div>
+          </form>
+
+          <!-- Adorno inferior dorado sutil -->
           <svg
-            class="house-emblem"
-            viewBox="0 0 64 52"
+            class="bottom-ornament stagger delay-6"
+            viewBox="0 0 220 20"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
             <defs>
-              <linearGradient id="goldStrokeHouse" x1="0" y1="0" x2="64" y2="52" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#faefba" />
-                <stop offset="48%" stop-color="#dfc069" />
-                <stop offset="100%" stop-color="#b99031" />
+              <linearGradient id="goldOrnamentLock" x1="0" y1="10" x2="220" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#b8860b" stop-opacity="0" />
+                <stop offset="22%" stop-color="#d4af37" stop-opacity="0.7" />
+                <stop offset="50%" stop-color="#f5e1a4" stop-opacity="1" />
+                <stop offset="78%" stop-color="#d4af37" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#b8860b" stop-opacity="0" />
               </linearGradient>
             </defs>
             <path
-              d="M9 22.5L32 5.5L55 22.5V43.5C55 44.3284 54.3284 45 53.5 45H40.5V31.5C40.5 30.3954 39.6046 29.5 38.5 29.5H25.5C24.3954 29.5 23.5 30.3954 23.5 31.5V45H10.5C9.67157 45 9 44.3284 9 43.5V22.5Z"
-              stroke="url(#goldStrokeHouse)"
-              stroke-width="3.2"
+              d="M4 11C34 11 46 6 70 10C90 13.5 98 10 110 10C122 10 130 13.5 150 10C174 6 186 11 216 11"
+              stroke="url(#goldOrnamentLock)"
+              stroke-width="1.25"
               stroke-linecap="round"
-              stroke-linejoin="round"
             />
+            <circle cx="110" cy="10" r="2.6" fill="#f5e1a4" />
+            <circle cx="94" cy="11.2" r="1.15" fill="#d4af37" opacity="0.85" />
+            <circle cx="126" cy="11.2" r="1.15" fill="#d4af37" opacity="0.85" />
           </svg>
         </div>
+      </section>
 
-        <!-- Título principal -->
-        <header class="brand-block stagger delay-2">
-          <span class="brand-kicker">CASA</span>
-          <h1 class="brand-title">TANALÉ</h1>
-        </header>
+      <!-- ===================================================================
+           SEGUNDA PANTALLA: TARJETA DIGITAL ANIMADA
+           =================================================================== -->
+      <main
+        id="mainCard"
+        class="card-shell is-hidden is-gone"
+        aria-label="Tarjeta digital de Casa Tanalé"
+      >
+        <div class="card-frame">
+          <!-- Ícono de casa minimalista superior -->
+          <div class="stagger delay-1" aria-hidden="true">
+            <svg
+              class="house-emblem"
+              viewBox="0 0 64 52"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="goldStrokeHouse" x1="0" y1="0" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5e1a4" />
+                  <stop offset="50%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#b8860b" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M9 22.5L32 5.5L55 22.5V43.5C55 44.3284 54.3284 45 53.5 45H40.5V31.5C40.5 30.3954 39.6046 29.5 38.5 29.5H25.5C24.3954 29.5 23.5 30.3954 23.5 31.5V45H10.5C9.67157 45 9 44.3284 9 43.5V22.5Z"
+                stroke="url(#goldStrokeHouse)"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
 
-        <!-- Separador fino metálico -->
-        <div class="gold-divider" aria-hidden="true"></div>
+          <!-- Título principal -->
+          <header class="brand-block stagger delay-2">
+            <span class="brand-kicker">CASA</span>
+            <h2 class="brand-title">TANALÉ</h2>
+          </header>
 
-        <!-- Nombres -->
-        <section class="hosts-block stagger delay-3" aria-label="Anfitriones">
-          <p class="host-name">Alejandro Zarabanda<br />Puentes</p>
-          <p class="host-name">Sandra Díaz Infante</p>
-        </section>
+          <!-- Separador fino metálico -->
+          <div class="gold-divider" aria-hidden="true"></div>
 
-        <!-- Ubicación -->
-        <address class="location-block stagger delay-4" style="font-style: normal;">
-          <span class="location-line location-line--primary">Vereda Nazareth Campestre ·<br />Ruitoque Alto</span>
-          <span class="location-line location-line--region">Floridablanca, Santander, Colombia</span>
-        </address>
+          <!-- Nombres -->
+          <section class="hosts-block stagger delay-3" aria-label="Anfitriones">
+            <p class="host-name">Alejandro Zarabanda<br />Puentes</p>
+            <p class="host-name">Sandra Díaz Infante</p>
+          </section>
 
-        <!-- Botón dorado prominente -->
-        <div class="cta-wrap stagger delay-5">
-          <a
-            id="mapsButton"
-            class="cta-button"
-            href="PEGAR_AQUI_EL_ENLACE_EXACTO_DE_GOOGLE_MAPS"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ingrese acá para abrir la ubicación de Casa Tanalé en Google Maps"
+          <!-- Ubicación -->
+          <address class="location-block stagger delay-4">
+            <span class="location-line location-line--primary">Vereda Nazareth Campestre ·<br />Ruitoque Alto</span>
+            <span class="location-line location-line--region">Floridablanca, Santander, Colombia</span>
+          </address>
+
+          <!-- Botón dorado prominente -->
+          <div class="cta-wrap stagger delay-5">
+            <a
+              id="mapsButton"
+              class="cta-button"
+              href="PEGAR_AQUI_EL_ENLACE_EXACTO_DE_GOOGLE_MAPS"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ingrese acá para abrir la ubicación de Casa Tanalé en Google Maps"
+            >
+              <span class="cta-main">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"
+                  />
+                </svg>
+                <span>INGRESE ACÁ</span>
+              </span>
+              <span class="cta-sub">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 3 3 10.53l7.32 3.15L13.47 21 21 3Z" />
+                </svg>
+                <span>Abrir en Google Maps</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Texto de apoyo del botón -->
+          <p class="cta-hint stagger delay-6">
+            <span>Oprime aquí / Haz clic para llegar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+          </p>
+
+          <p id="configNotice" class="config-notice" role="status" aria-live="polite">
+            Actualiza la constante MAPS_URL en index.html con el enlace exacto de Google Maps.
+          </p>
+
+          <!-- Código QR limpio en recuadro blanco (sin ícono de Google Maps al lado) -->
+          <section class="qr-section stagger delay-7" aria-label="Código QR de ubicación">
+            <div class="qr-box" id="qrContainer" aria-label="Código QR escaneable hacia Google Maps"></div>
+            <p class="qr-caption stagger delay-8">O también puedes escanear el<br />código QR</p>
+          </section>
+
+          <!-- Adorno inferior dorado sutil -->
+          <svg
+            class="bottom-ornament stagger delay-9"
+            viewBox="0 0 220 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
-            <span class="cta-main">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"
-                />
-              </svg>
-              <span>INGRESE ACÁ</span>
-            </span>
-            <span class="cta-sub">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 3 3 10.53l7.32 3.15L13.47 21 21 3Z" />
-              </svg>
-              <span>Abrir en Google Maps</span>
-            </span>
-          </a>
-        </div>
-
-        <!-- Texto de apoyo del botón -->
-        <p class="cta-hint stagger delay-6">
-          <span>Oprime aquí / Haz clic para llegar</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
-            <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
-            <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
-            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            <defs>
+              <linearGradient id="goldOrnamentCard" x1="0" y1="10" x2="220" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#b8860b" stop-opacity="0" />
+                <stop offset="22%" stop-color="#d4af37" stop-opacity="0.7" />
+                <stop offset="50%" stop-color="#f5e1a4" stop-opacity="1" />
+                <stop offset="78%" stop-color="#d4af37" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#b8860b" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M4 11C34 11 46 6 70 10C90 13.5 98 10 110 10C122 10 130 13.5 150 10C174 6 186 11 216 11"
+              stroke="url(#goldOrnamentCard)"
+              stroke-width="1.25"
+              stroke-linecap="round"
+            />
+            <circle cx="110" cy="10" r="2.6" fill="#f5e1a4" />
+            <circle cx="94" cy="11.2" r="1.15" fill="#d4af37" opacity="0.85" />
+            <circle cx="126" cy="11.2" r="1.15" fill="#d4af37" opacity="0.85" />
           </svg>
-        </p>
-
-        <p id="configNotice" class="config-notice" role="status" aria-live="polite">
-          Actualiza la constante MAPS_URL en index.html con el enlace exacto de Google Maps.
-        </p>
-
-        <!-- Código QR limpio en recuadro blanco (sin ícono de Google Maps al lado) -->
-        <section class="qr-section stagger delay-7" aria-label="Código QR de ubicación">
-          <div class="qr-box" id="qrContainer" aria-label="Código QR escaneable hacia Google Maps"></div>
-          <p class="qr-caption stagger delay-8">O también puedes escanear el<br />código QR</p>
-        </section>
-
-        <!-- Adorno inferior dorado sutil -->
-        <svg
-          class="bottom-ornament stagger delay-9"
-          viewBox="0 0 220 20"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="goldOrnament" x1="0" y1="10" x2="220" y2="10" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#c59c3f" stop-opacity="0" />
-              <stop offset="22%" stop-color="#dfc069" stop-opacity="0.7" />
-              <stop offset="50%" stop-color="#faefba" stop-opacity="1" />
-              <stop offset="78%" stop-color="#dfc069" stop-opacity="0.7" />
-              <stop offset="100%" stop-color="#c59c3f" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M4 11C34 11 46 6 70 10C90 13.5 98 10 110 10C122 10 130 13.5 150 10C174 6 186 11 216 11"
-            stroke="url(#goldOrnament)"
-            stroke-width="1.25"
-            stroke-linecap="round"
-          />
-          <circle cx="110" cy="10" r="2.6" fill="#f3de91" />
-          <circle cx="94" cy="11.2" r="1.15" fill="#dfc069" opacity="0.85" />
-          <circle cx="126" cy="11.2" r="1.15" fill="#dfc069" opacity="0.85" />
-        </svg>
-      </div>
-    </main>
+        </div>
+      </main>
+    </div>
 
     <script>
       // =======================================================================
       // CONFIGURACIÓN PRINCIPAL:
-      // Reemplaza el valor de MAPS_URL por el enlace exacto de Google Maps.
-      // El botón "INGRESE ACÁ" y el código QR se actualizan automáticamente.
+      // 1. Cambia ACCESS_PASSWORD por tu clave privada de acceso.
+      // 2. Cambia MAPS_URL por el enlace exacto de Google Maps de Casa Tanalé.
       // =======================================================================
+      const ACCESS_PASSWORD = "TU_CLAVE_AQUI";
       const MAPS_URL = "PEGAR_AQUI_EL_ENLACE_EXACTO_DE_GOOGLE_MAPS";
+      const SESSION_KEY = "casa_tanale_access_granted";
 
       // =======================================================================
       // GENERADOR QR SVG AUTÓNOMO (ISO/IEC 18004 · Byte UTF-8 · Nivel M)
       // Renderiza un SVG vectorial nítido y escaneable sin depender de CDNs.
       // =======================================================================
       (function (global) {
-        // Tabla GF(256) con polinomio primitivo 0x11d
         const EXP = new Uint8Array(512);
         const LOG = new Uint8Array(256);
         let x = 1;
@@ -911,7 +1284,6 @@
           return buf.slice(data.length);
         }
 
-        // Especificación Nivel M (Versiones 1 a 14): [total, ecPorBloque, g1B, g1D, g2B, g2D]
         const VERSION_SPEC_M = [
           null,
           [26, 10, 1, 16, 0, 0],
@@ -984,17 +1356,14 @@
             for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
           };
 
-          // Modo Byte (0100)
           pushBits(0b0100, 4);
           pushBits(bytes.length, version <= 9 ? 8 : 16);
           for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
 
-          // Terminador
           const maxBits = totalData * 8;
           const term = Math.min(4, maxBits - bits.length);
           pushBits(0, term);
 
-          // Alinear a byte
           while (bits.length % 8 !== 0) bits.push(0);
 
           const data = new Uint8Array(totalData);
@@ -1004,14 +1373,12 @@
             for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
             data[byteIdx++] = b;
           }
-          // Bytes de relleno alternos 0xEC, 0x11
           const pads = [0xec, 0x11];
           let p = 0;
           while (byteIdx < totalData) {
             data[byteIdx++] = pads[p++ & 1];
           }
 
-          // Dividir en bloques y calcular EC Reed-Solomon
           const dataBlocks = [];
           const ecBlocks = [];
           let offset = 0;
@@ -1028,7 +1395,6 @@
             ecBlocks.push(rsComputeEC(slice, ecLen));
           }
 
-          // Intercalar codewords de datos y corrección
           const out = [];
           const maxDataLen = Math.max(g1D, g2D);
           for (let i = 0; i < maxDataLen; i++) {
@@ -1045,7 +1411,6 @@
         }
 
         function computeFormatBits(mask) {
-          // Nivel M = 00
           const data = (0b00 << 3) | mask;
           let rem = data << 10;
           const gen = 0x537;
@@ -1090,7 +1455,6 @@
             }
           };
 
-          // Patrones de búsqueda (finders) + separadores
           const placeFinder = (tr, tc) => {
             for (let dr = -1; dr <= 7; dr++) {
               for (let dc = -1; dc <= 7; dc++) {
@@ -1112,7 +1476,6 @@
           placeFinder(0, size - 7);
           placeFinder(size - 7, 0);
 
-          // Patrones de alineación
           const coords = ALIGN_COORDS[version];
           for (let i = 0; i < coords.length; i++) {
             for (let j = 0; j < coords.length; j++) {
@@ -1131,16 +1494,13 @@
             }
           }
 
-          // Patrones de temporización
           for (let i = 8; i < size - 8; i++) {
             if (!reserved[6][i]) setFunc(6, i, i % 2 === 0 ? 1 : 0);
             if (!reserved[i][6]) setFunc(i, 6, i % 2 === 0 ? 1 : 0);
           }
 
-          // Módulo oscuro obligatorio
           setFunc(size - 8, 8, 1);
 
-          // Reservar área de formato
           for (let i = 0; i < 9; i++) {
             if (i !== 6) {
               reserved[8][i] = 1;
@@ -1152,7 +1512,6 @@
             reserved[size - 1 - i][8] = 1;
           }
 
-          // Reservar y colocar información de versión (v >= 7)
           if (version >= 7) {
             const vBits = computeVersionBits(version);
             for (let i = 0; i < 18; i++) {
@@ -1171,22 +1530,18 @@
           const fmt = computeFormatBits(mask);
           const getBit = (i) => (fmt >> i) & 1;
 
-          // Copia 1 (superior izquierda)
           for (let i = 0; i <= 5; i++) mat[8][i] = getBit(14 - i);
           mat[8][7] = getBit(8);
           mat[8][8] = getBit(7);
           mat[7][8] = getBit(6);
           for (let i = 9; i <= 14; i++) mat[14 - i][8] = getBit(14 - i);
 
-          // Copia 2 (inferior izquierda y superior derecha)
           for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = getBit(14 - i);
           for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = getBit(7 - i);
         }
 
         function scorePenalty(mat, size) {
           let score = 0;
-
-          // Regla 1: corridas horizontales y verticales de >= 5
           for (let r = 0; r < size; r++) {
             let run = 1;
             for (let c = 1; c < size; c++) {
@@ -1209,8 +1564,6 @@
             }
             if (run >= 5) score += 3 + (run - 5);
           }
-
-          // Regla 2: bloques 2x2 iguales
           for (let r = 0; r < size - 1; r++) {
             for (let c = 0; c < size - 1; c++) {
               const v = mat[r][c];
@@ -1219,8 +1572,6 @@
               }
             }
           }
-
-          // Regla 3: patrón tipo finder
           const checkFinderRun = (arr) => {
             let p = 0;
             for (let i = 0; i <= arr.length - 11; i++) {
@@ -1245,16 +1596,12 @@
             for (let r = 0; r < size; r++) colBuf[r] = mat[r][c];
             score += checkFinderRun(colBuf);
           }
-
-          // Regla 4: proporción de módulos oscuros
           let dark = 0;
           for (let r = 0; r < size; r++) {
             for (let c = 0; c < size; c++) if (mat[r][c] === 1) dark++;
           }
           const pct = (dark * 100) / (size * size);
-          const k = Math.floor(Math.abs(pct - 50) / 5);
-          score += k * 10;
-
+          score += Math.floor(Math.abs(pct - 50) / 5) * 10;
           return score;
         }
 
@@ -1264,7 +1611,6 @@
           const codewords = buildCodewords(bytes, version);
           const { size, mat: base, reserved } = makeBaseMatrix(version);
 
-          // Colocar bits en zigzag
           const dataBits = [];
           for (let i = 0; i < codewords.length; i++) {
             for (let b = 7; b >= 0; b--) dataBits.push((codewords[i] >> b) & 1);
@@ -1286,7 +1632,6 @@
             upward = !upward;
           }
 
-          // Elegir la máscara con menor penalización
           let bestMask = 0;
           let bestScore = Infinity;
           let bestMat = null;
@@ -1315,7 +1660,7 @@
         function createQRSvg(text, options) {
           const opts = options || {};
           const quiet = typeof opts.margin === "number" ? opts.margin : 2;
-          const color = opts.color || "#0b2216";
+          const color = opts.color || "#0a0a0a";
           const bg = opts.background || "#ffffff";
           const { size, matrix } = encodeQRMatrix(text);
           const total = size + quiet * 2;
@@ -1348,13 +1693,108 @@
       })(window);
 
       // =======================================================================
-      // ENLACE DEL BOTÓN Y DEL CÓDIGO QR A MAPS_URL
+      // CONTROL DE PANTALLA DE ACCESO Y TRANSICIÓN A LA TARJETA PRINCIPAL
       // =======================================================================
+      const lockScreen = document.getElementById("lockScreen");
+      const mainCard = document.getElementById("mainCard");
+      const lockForm = document.getElementById("lockForm");
+      const inputGroup = document.getElementById("inputGroup");
+      const passwordInput = document.getElementById("passwordInput");
+      const lockError = document.getElementById("lockError");
+      const togglePasswordBtn = document.getElementById("togglePassword");
+      const eyeOpenIcon = document.getElementById("eyeOpenIcon");
+      const eyeClosedIcon = document.getElementById("eyeClosedIcon");
+
       const mapsButton = document.getElementById("mapsButton");
       const qrContainer = document.getElementById("qrContainer");
       const configNotice = document.getElementById("configNotice");
       let noticeTimer = null;
 
+      function readSessionAccess() {
+        try {
+          return window.sessionStorage.getItem(SESSION_KEY) === "1";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function saveSessionAccess() {
+        try {
+          window.sessionStorage.setItem(SESSION_KEY, "1");
+        } catch (_) {
+          // Ignorar si el navegador restringe sessionStorage
+        }
+      }
+
+      function revealMainCard(immediate) {
+        if (immediate) {
+          lockScreen.classList.remove("is-active", "is-leaving");
+          lockScreen.classList.add("is-hidden", "is-gone");
+          mainCard.classList.remove("is-hidden", "is-gone", "is-leaving");
+          mainCard.classList.add("is-active");
+          return;
+        }
+        lockScreen.classList.remove("is-active");
+        lockScreen.classList.add("is-leaving");
+        window.setTimeout(function () {
+          lockScreen.classList.add("is-gone");
+          mainCard.classList.remove("is-gone");
+          void mainCard.offsetWidth;
+          mainCard.classList.remove("is-hidden");
+          mainCard.classList.add("is-active");
+        }, 440);
+      }
+
+      // Comprobar si ya ingresó durante esta sesión
+      if (readSessionAccess()) {
+        revealMainCard(true);
+      }
+
+      // Mostrar / ocultar contraseña
+      togglePasswordBtn.addEventListener("click", function () {
+        const isHidden = passwordInput.getAttribute("type") === "password";
+        passwordInput.setAttribute("type", isHidden ? "text" : "password");
+        togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
+        eyeOpenIcon.style.display = isHidden ? "none" : "block";
+        eyeClosedIcon.style.display = isHidden ? "block" : "none";
+        passwordInput.focus();
+      });
+
+      // Limpiar estado de error al escribir
+      passwordInput.addEventListener("input", function () {
+        if (lockError.classList.contains("is-visible")) {
+          lockError.classList.remove("is-visible");
+          passwordInput.classList.remove("has-error");
+        }
+      });
+
+      // Validar contraseña
+      lockForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const entered = passwordInput.value;
+
+        if (entered === ACCESS_PASSWORD) {
+          lockError.classList.remove("is-visible");
+          passwordInput.classList.remove("has-error");
+          saveSessionAccess();
+          revealMainCard(false);
+        } else {
+          lockError.textContent = "Contraseña incorrecta, intenta de nuevo";
+          lockError.classList.add("is-visible");
+          passwordInput.classList.add("has-error");
+
+          // Reiniciar animación de sacudida (shake)
+          inputGroup.classList.remove("is-shaking");
+          void inputGroup.offsetWidth;
+          inputGroup.classList.add("is-shaking");
+          passwordInput.focus();
+          passwordInput.select();
+        }
+      });
+
+      // =======================================================================
+      // ENLACE DEL BOTÓN Y DEL CÓDIGO QR A MAPS_URL
+      // =======================================================================
       function isPlaceholderUrl(url) {
         return !url || url === "PEGAR_AQUI_EL_ENLACE_EXACTO_DE_GOOGLE_MAPS";
       }
@@ -1366,14 +1806,13 @@
         mapsButton.setAttribute("rel", "noopener noreferrer");
         qrContainer.innerHTML = window.CasaTanaleQR.createQRSvg(cleanUrl, {
           margin: 1,
-          color: "#0b2216",
+          color: "#0a0a0a",
           background: "#ffffff",
         });
       }
 
       applyDestination(MAPS_URL);
 
-      // Si el usuario aún no ha pegado el enlace real, mostrar aviso sutil sin abrir página rota
       mapsButton.addEventListener("click", function (event) {
         const currentHref = mapsButton.getAttribute("href");
         if (isPlaceholderUrl(currentHref)) {
@@ -1386,7 +1825,6 @@
         }
       });
 
-      // Helper opcional por si se desea cambiar el destino dinámicamente
       window.actualizarDestinoCasaTanale = applyDestination;
 
       // =======================================================================
@@ -1418,7 +1856,7 @@
           canvas.style.height = height + "px";
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-          const count = Math.min(54, Math.max(26, Math.round((width * height) / 18000)));
+          const count = Math.min(60, Math.max(28, Math.round((width * height) / 17000)));
           particles = Array.from({ length: count }, () => spawnParticle(true));
         }
 
@@ -1432,10 +1870,10 @@
             swayAmp: 0.15 + Math.random() * 0.45,
             swaySpeed: 0.004 + Math.random() * 0.008,
             phase: Math.random() * Math.PI * 2,
-            baseAlpha: 0.18 + Math.random() * 0.44,
+            baseAlpha: 0.22 + Math.random() * 0.48,
             twinkleSpeed: 0.012 + Math.random() * 0.022,
             twinklePhase: Math.random() * Math.PI * 2,
-            warm: Math.random() > 0.35,
+            bright: Math.random() > 0.35,
           };
         }
 
@@ -1453,22 +1891,21 @@
               continue;
             }
 
-            const alpha =
-              p.baseAlpha * (0.45 + 0.55 * Math.sin(p.twinklePhase));
-            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2.8);
-            if (p.warm) {
-              grad.addColorStop(0, `rgba(250, 239, 186, ${alpha})`);
-              grad.addColorStop(0.45, `rgba(216, 181, 87, ${alpha * 0.45})`);
-              grad.addColorStop(1, "rgba(216, 181, 87, 0)");
+            const alpha = p.baseAlpha * (0.45 + 0.55 * Math.sin(p.twinklePhase));
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2.9);
+            if (p.bright) {
+              grad.addColorStop(0, `rgba(245, 225, 164, ${alpha})`);
+              grad.addColorStop(0.45, `rgba(212, 175, 55, ${alpha * 0.48})`);
+              grad.addColorStop(1, "rgba(212, 175, 55, 0)");
             } else {
-              grad.addColorStop(0, `rgba(237, 211, 126, ${alpha})`);
-              grad.addColorStop(0.5, `rgba(182, 146, 52, ${alpha * 0.38})`);
-              grad.addColorStop(1, "rgba(182, 146, 52, 0)");
+              grad.addColorStop(0, `rgba(212, 175, 55, ${alpha})`);
+              grad.addColorStop(0.5, `rgba(184, 134, 11, ${alpha * 0.42})`);
+              grad.addColorStop(1, "rgba(184, 134, 11, 0)");
             }
 
             ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius * 2.8, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, p.radius * 2.9, 0, Math.PI * 2);
             ctx.fill();
           }
           animId = window.requestAnimationFrame(frame);
